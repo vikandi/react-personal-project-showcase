@@ -88,11 +88,11 @@ function Studio({ state }) {
   return <section className="wrap studio">
     <div className="eyebrow"><span className="dash"/> PROJECT MANAGEMENT</div>
     <h1>Project Studio<em>.</em></h1>
-    <p>Create, edit, and remove items from your showcase.</p>
+    <p>{state.readOnly ? "Use the local app to add, edit, or delete projects." : "Create, edit, and remove items from your showcase."}</p>
     <ProjectStatus state={state}/>
     {notice && <p role="status">{notice}</p>}
     {error && <p role="alert">{error}</p>}
-    <div className="studio-grid">
+    {!state.readOnly && <div className="studio-grid">
       <form onSubmit={event => {
         event.preventDefault()
         perform(async () => { await state.save(values, editing); reset() }, editing ? 'Project updated.' : 'Project added.')
@@ -126,7 +126,7 @@ function Studio({ state }) {
           </div>}
         </div>)}
       </div>
-    </div>
+    </div>}
   </section>
 }
 

@@ -7,18 +7,20 @@ async function request(path = '', method = 'GET', body) {
   })
   const data = await response.json()
   if (!response.ok) throw new Error(data.error || 'The request failed.')
-  return data
+  return { data, readOnly: response.headers?.get('X-Project-Store') === 'read-only' }
 }
 
 export function useProjects() {
   const [projects, setProjects] = useState([])
   const [status, setStatus] = useState('loading')
+  const [readOnly, setReadOnly] = useState(false)
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     let active = true
-    request().then(data => {
+    request().then(({ data, readOnly }) => {
       if (active) {
         setProjects(data)
+        setReadOnly(readOnly)
         setStatus('ready')
       }
     }).catch(() => { if (active) setStatus('error') })
@@ -26,10 +28,10 @@ export function useProjects() {
   }, [attempt])
 
   return {
-    projects, status,
+    projects, status, readOnly,
     retry: () => { setStatus('loading'); setAttempt(number => number + 1) },
     save: async (values, id) => {
-      const saved = await request(id ? '/' + id : '', id ? 'PATCH' : 'POST', values)
+      const { data: saved } = await request(id ? '/' + id : '', id ? 'PATCH' : 'POST', values)
       setProjects(previous => id ? previous.map(project => project.id === id ? saved : project) : [saved, ...previous])
     },
     remove: async id => {

@@ -34,3 +34,7 @@ npm test
 ```
 
 Keep package-lock.json. It already lists the native packages for both platforms.
+
+## Vercel deployment
+
+Vercel serves the gallery from the read-only /api/projects function in api/projects.mjs. Edit the published project list in server/seed.js and redeploy to update the public gallery. Run the Studio locally for file-backed CRUD.
