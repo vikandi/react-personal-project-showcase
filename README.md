@@ -22,3 +22,15 @@ npm run preview
 ```
 
 The tests cover the file-backed API and the React workflows for navigation, search, filtering, and project management.
+
+### Windows and WSL
+
+Install dependencies from the same environment you use to run the app. Vite uses a native binary, so reinstall when switching between Windows and WSL in the same checkout. In WSL, activate your Linux Node.js installation first. The output of the first command should be linux.
+
+```sh
+node -p process.platform
+npm ci --include=optional
+npm test
+```
+
+Keep package-lock.json. It already lists the native packages for both platforms.
